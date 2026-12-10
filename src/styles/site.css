@@ -26,7 +26,7 @@ img { display: block; max-width: 100%; }
 .wrap { width: min(100% - 2 * var(--gutter), 1360px); margin-inline: auto; }
 .skip-link { position: fixed; z-index: 10; top: 10px; left: 10px; transform: translateY(-160%); background: var(--paper); padding: 12px 20px; }
 .skip-link:focus { transform: none; }
-.masthead { background: var(--paper); border-bottom: 1px solid var(--rule); position: relative; z-index: 2; }
+.masthead { background: #fff; border-bottom: 1px solid var(--rule); position: relative; z-index: 2; }
 .masthead-inner { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .wordmark { flex-shrink: 0; }
 .wordmark img { width: auto; height: 40px; }
@@ -74,6 +74,7 @@ img { display: block; max-width: 100%; }
 .catalog .button { flex-shrink: 0; }
 .footer { background: #25211d; color: var(--paper); }
 .footer-inner { min-height: 118px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.footer .wordmark img { filter: grayscale(1) invert(1); mix-blend-mode: screen; }
 .footer a:focus-visible { outline-color: var(--tan); }
 .page-intro { background: var(--sand); padding-block: clamp(52px, 7vw, 104px); }
 .page-intro h1 { max-width: 15ch; }
