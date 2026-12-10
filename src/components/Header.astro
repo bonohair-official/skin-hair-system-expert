@@ -11,7 +11,9 @@ const current = (target: string) => target === '/' ? path === '/' : path.startsW
 ---
 <header class="masthead">
   <div class="wrap masthead-inner">
-    <a class="wordmark" href={sitePath('/')} aria-label={brand.name + ' home'}>Bono<span> Hair</span></a>
+    <a class="wordmark" href={sitePath('/')} aria-label={brand.name + ' home'}>
+      <img src={sitePath('/images/bono-hair-logo.svg')} width="117" height="40" alt="" />
+    </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       {navigation.map((item) => (
         <a href={sitePath(item.path)} aria-current={current(item.path) ? 'page' : undefined}>{item.label}</a>

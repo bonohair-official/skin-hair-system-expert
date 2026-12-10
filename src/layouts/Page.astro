@@ -50,7 +50,9 @@ const jsonLd = article && JSON.stringify({ '@context': 'https://schema.org', '@t
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="footer">
       <div class="wrap footer-inner">
-        <a class="wordmark" href={sitePath('/')} aria-label={brand.name + ' home'}>Bono<span> Hair</span></a>
+        <a class="wordmark" href={sitePath('/')} aria-label={brand.name + ' home'}>
+          <img src={sitePath('/images/bono-hair-logo-on-dark.svg')} width="117" height="40" alt="" />
+        </a>
         <nav aria-label="Footer navigation">
           <a href={sitePath('/')}>Home</a>
           <a href={sitePath('/guides/')}>Guides</a>
