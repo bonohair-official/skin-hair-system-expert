@@ -1,0 +1,59 @@
+---
+import Page from '../layouts/Page.astro';
+import Picture from '../components/Picture.astro';
+import { brand, editorial, officialHref, sitePath } from '../lib/site';
+import { getGuides, guideHref } from '../lib/guides';
+
+const home = editorial.home;
+const guides = new Map((await getGuides()).map((entry) => [entry.data.slug, entry.data]));
+const topics = home?.topics.filter(({ slug }) => guides.has(slug)) ?? [];
+const feature = home?.feature && guides.has(home.feature.slug) ? home.feature : undefined;
+---
+<Page title={brand.name + ' | ' + brand.tagline} description={home?.description ?? brand.description} path="/">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>{brand.tagline}</h1>
+      {home?.description && <p>{home.description}</p>}
+      <a class="button button-dark" href={sitePath('/guides/')}>{brand.primaryAction}<span class="link-arrow" aria-hidden="true"></span></a>
+    </div>
+    <div class="hero-image">
+      <Picture image={home?.hero} priority sizes="(max-width: 760px) 100vw, 53vw" />
+    </div>
+  </section>
+  {topics.length > 0 && home?.topicsHeading && (
+    <section class="wrap section topics" aria-labelledby="topics-heading">
+      <div class="section-heading">
+        <h2 id="topics-heading">{home.topicsHeading}</h2>
+        <a class="text-link" href={sitePath('/guides/')}>View all guides <span class="link-arrow" aria-hidden="true"></span></a>
+      </div>
+      <div class="topic-grid">
+        {topics.map((topic) => (
+          <a class="topic-card" href={guideHref(topic.slug)}>
+            <div class="topic-image">
+              <Picture image={topic.image} sizes="(max-width: 540px) 100vw, (max-width: 760px) 50vw, 33vw" />
+            </div>
+            <div class="topic-title"><h3>{topic.label}</h3><span class="link-arrow" aria-hidden="true"></span></div>
+            <p>{topic.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+  {feature && (
+    <section class="feature" aria-labelledby="feature-heading">
+      <div class="feature-image"><Picture image={feature.image} /></div>
+      <div class="feature-copy">
+        <p class="category">{feature.label}</p>
+        <h2 id="feature-heading">{feature.title}</h2>
+        <p>{feature.description}</p>
+        <a class="text-link" href={guideHref(feature.slug)}>{feature.ctaLabel} <span class="link-arrow" aria-hidden="true"></span></a>
+      </div>
+    </section>
+  )}
+  {home?.catalog && (
+    <section class="wrap section catalog" aria-labelledby="catalog-heading">
+      <div><h2 id="catalog-heading">{home.catalog.title}</h2><p>{home.catalog.description}</p></div>
+      <a class="button button-dark" href={officialHref(home.catalog.link)}>{home.catalog.link.label}<span class="link-arrow" aria-hidden="true"></span></a>
+    </section>
+  )}
+</Page>

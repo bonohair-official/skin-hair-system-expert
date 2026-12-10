@@ -1,0 +1,29 @@
+---
+import { brand, editorial, sitePath } from '../lib/site';
+
+const { path } = Astro.props;
+const navigation = [
+  { label: 'Home', path: '/' },
+  { label: 'Guides', path: '/guides/' },
+  ...(editorial.about ? [{ label: 'About', path: '/about/' }] : []),
+];
+const current = (target: string) => target === '/' ? path === '/' : path.startsWith(target);
+---
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href={sitePath('/')} aria-label={brand.name + ' home'}>Bono<span> Hair</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {navigation.map((item) => (
+        <a href={sitePath(item.path)} aria-current={current(item.path) ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <details class="mobile-nav">
+      <summary>Menu <span aria-hidden="true"></span></summary>
+      <nav aria-label="Main navigation">
+        {navigation.map((item) => (
+          <a href={sitePath(item.path)} aria-current={current(item.path) ? 'page' : undefined}>{item.label}</a>
+        ))}
+      </nav>
+    </details>
+  </div>
+</header>

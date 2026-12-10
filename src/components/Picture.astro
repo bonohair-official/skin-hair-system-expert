@@ -1,0 +1,27 @@
+---
+import type { z } from 'astro/zod';
+import type { picture } from '../lib/schema';
+import { sitePath } from '../lib/site';
+
+interface Props {
+  image?: z.infer<typeof picture>;
+  sizes?: string;
+  priority?: boolean;
+  class?: string;
+}
+const { image, sizes = '(max-width: 740px) 100vw, 50vw', priority = false, class: className } = Astro.props;
+---
+{image ? (
+  <img
+    class={className}
+    src={sitePath(image.src)}
+    srcset={image.small ? `${sitePath(image.small.src)} ${image.small.width}w, ${sitePath(image.src)} ${image.width}w` : undefined}
+    sizes={image.small ? sizes : undefined}
+    alt={image.alt}
+    width={image.width}
+    height={image.height}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+) : <div class:list={['image-placeholder', className]} aria-hidden="true"></div>}

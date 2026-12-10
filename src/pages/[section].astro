@@ -1,0 +1,14 @@
+---
+import Page from '../layouts/Page.astro';
+import { brand, editorial } from '../lib/site';
+
+export function getStaticPaths() {
+  return editorial.about ? [{ params: { section: 'about' }, props: { about: editorial.about } }] : [];
+}
+
+const { about } = Astro.props;
+---
+<Page title={about.title + ' | ' + brand.name} description={about.description} path="/about/">
+  <section class="page-intro"><div class="wrap"><h1>{about.title}</h1><p>{about.description}</p></div></section>
+  <div class="wrap article-layout"><div class="prose">{about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div></div>
+</Page>

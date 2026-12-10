@@ -1,0 +1,31 @@
+{
+  "name": "skin-hair-system-expert",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bono Hair — Your Trusted Skin Hair System Expert. Practical guides for salons and hair replacement professionals on choosing PU base thickness, understanding ventilation techniques, and maintaining skin hair systems.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bonohair-official/skin-hair-system-expert.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3"
+  }
+}

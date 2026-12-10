@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro';
+import { brand, sitePath } from '../lib/site';
+---
+<Page title={'Page not found | ' + brand.name} description="Find your way back to the Bono Hair skin hair system guides." path="/404.html" is404>
+  <section class="page-intro error-page">
+    <div class="wrap">
+      <h1>Page not found</h1>
+      <p>Return to the homepage or browse the skin hair system guides.</p>
+      <div class="error-links">
+        <a class="button button-dark" href={sitePath('/')}>Go to homepage</a>
+        <a class="text-link" href={sitePath('/guides/')}>Browse guides <span class="link-arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+</Page>

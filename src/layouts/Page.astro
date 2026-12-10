@@ -1,0 +1,62 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import { brand, editorial, editorialPreview, indexable, sitePath } from '../lib/site';
+import type { z } from 'astro/zod';
+import type { picture } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: z.infer<typeof picture>;
+  article?: Record<string, unknown>;
+  is404?: boolean;
+}
+const { title, description, path, image = editorial.shareImage, article, is404 = false } = Astro.props;
+const canonical = Astro.site && !is404 ? new URL(sitePath(path), Astro.site).href : undefined;
+const shareImage = Astro.site && image && image.alt ? new URL(sitePath(image.src), Astro.site).href : undefined;
+const jsonLd = article && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', ...article })
+  .replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={brand.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    {(!indexable || is404) && <meta name="robots" content="noindex, follow" />}
+    {canonical && !editorialPreview && <link rel="canonical" href={canonical} />}
+    {!is404 && <>
+      <meta property="og:type" content={article ? 'article' : 'website'} />
+      <meta property="og:site_name" content={brand.name} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      {canonical && !editorialPreview && <meta property="og:url" content={canonical} />}
+      {shareImage && <>
+        <meta property="og:image" content={shareImage} />
+        <meta property="og:image:alt" content={image?.alt} />
+      </>}
+      {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
+    </>}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header path={path} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <a class="wordmark" href={sitePath('/')} aria-label={brand.name + ' home'}>Bono<span> Hair</span></a>
+        <nav aria-label="Footer navigation">
+          <a href={sitePath('/')}>Home</a>
+          <a href={sitePath('/guides/')}>Guides</a>
+          {editorial.about && <a href={sitePath('/about/')}>About</a>}
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

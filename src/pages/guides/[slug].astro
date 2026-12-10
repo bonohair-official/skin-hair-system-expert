@@ -1,0 +1,70 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Picture from '../../components/Picture.astro';
+import { categoryLabels, displayDate, getGuides, guideHref, guidePath } from '../../lib/guides';
+import { brand, editorialPreview, officialHref, sitePath } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const guides = await getGuides();
+  const bySlug = new Map(guides.map((guide) => [guide.data.slug, guide.data]));
+  return guides.map((guide) => ({
+    params: { slug: guide.data.slug },
+    props: {
+      guide,
+      related: guide.data.related
+        .filter((slug) => slug !== guide.data.slug)
+        .flatMap((slug) => bySlug.has(slug) ? [bySlug.get(slug)!] : []),
+    },
+  }));
+}
+
+const { guide, related } = Astro.props;
+const { data } = guide;
+const { Content, headings } = await render(guide);
+const sections = headings.filter(({ depth }) => depth === 2);
+const article = !editorialPreview ? {
+  headline: data.title,
+  description: data.description,
+  inLanguage: brand.language,
+  mainEntityOfPage: new URL(guideHref(data.slug), Astro.site).href,
+  ...(data.author && { author: { '@type': 'Person', name: data.author } }),
+  ...(data.publishedAt && { datePublished: data.publishedAt }),
+  ...(data.updatedAt && { dateModified: data.updatedAt }),
+  ...(data.cover?.alt && { image: new URL(sitePath(data.cover.src), Astro.site).href }),
+} : undefined;
+---
+<Page title={data.title} description={data.description} path={guidePath(data.slug)} image={data.cover} article={article}>
+  <article>
+    <header class="page-intro article-intro">
+      <div class="wrap">
+        <a class="back-link" href={sitePath('/guides/')}><span class="link-arrow back-arrow" aria-hidden="true"></span> All guides</a>
+        <p class="category">{categoryLabels[data.category]}</p>
+        <h1>{data.title}</h1>
+        <p>{data.description}</p>
+        {(data.author || data.publishedAt || data.updatedAt) && <div class="article-meta">
+          {data.author && <span>By {data.author}</span>}
+          {data.publishedAt && <time datetime={data.publishedAt}>{displayDate(data.publishedAt)}</time>}
+          {data.updatedAt && <span>Updated <time datetime={data.updatedAt}>{displayDate(data.updatedAt)}</time></span>}
+        </div>}
+      </div>
+    </header>
+    {data.cover && <div class="wrap article-cover"><Picture image={data.cover} priority sizes="(max-width: 740px) 92vw, 1120px" /></div>}
+    <div class:list={['wrap', 'article-layout', { 'has-toc': sections.length > 1 }]}>
+      {sections.length > 1 && <aside>
+        <nav class="toc" aria-label="On this page">
+          <p>On this page</p>
+          <ul>{sections.map(({ slug, text }) => <li><a href={'#' + slug}>{text}</a></li>)}</ul>
+        </nav>
+      </aside>}
+      <div class="prose">
+        <Content />
+        {data.cta && <div class="article-cta"><a class="button button-dark" href={officialHref(data.cta)}>{data.cta.label}<span class="link-arrow" aria-hidden="true"></span></a></div>}
+      </div>
+    </div>
+  </article>
+  {related.length > 0 && <section class="wrap section related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related guides</h2>
+    {related.map((entry) => <a class="text-link" href={guideHref(entry.slug)}>{entry.title} <span class="link-arrow" aria-hidden="true"></span></a>)}
+  </section>}
+</Page>

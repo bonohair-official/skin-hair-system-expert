@@ -1,0 +1,37 @@
+---
+import Page from '../../layouts/Page.astro';
+import Picture from '../../components/Picture.astro';
+import { brand } from '../../lib/site';
+import { categories } from '../../lib/schema';
+import { categoryLabels, getGuides, guideHref } from '../../lib/guides';
+
+const guides = await getGuides();
+const groups = categories.map((category) => ({
+  id: category,
+  label: categoryLabels[category],
+  entries: guides.filter(({ data }) => data.category === category),
+})).filter(({ entries }) => entries.length > 0);
+const description = 'Compare PU base thicknesses, learn how hair is attached to the base, and review care considerations for skin hair systems.';
+---
+<Page title={'Skin Hair System Guides | ' + brand.name} description={description} path="/guides/">
+  <section class="page-intro">
+    <div class="wrap"><h1>Skin Hair System Guides</h1>{guides.length > 0 && <p>{description}</p>}</div>
+  </section>
+  <div class="wrap guide-directory">
+    {groups.length > 1 && <nav class="directory-nav" aria-label="Guide topics">
+      {groups.map(({ id, label }) => <a href={'#' + id}>{label}</a>)}
+    </nav>}
+    {groups.length ? groups.map(({ id, label, entries }) => (
+      <section class="guide-group" id={id} aria-labelledby={id + '-heading'}>
+        <h2 id={id + '-heading'}>{label}</h2>
+        {entries.map(({ data }) => (
+          <a class="guide-row" href={guideHref(data.slug)}>
+            {data.cover && <div class="row-image"><Picture image={data.cover} sizes="(max-width: 540px) 92vw, 260px" /></div>}
+            <div><h3>{data.title}</h3><p>{data.description}</p></div>
+            <span class="row-arrow link-arrow" aria-hidden="true"></span>
+          </a>
+        ))}
+      </section>
+    )) : <p class="empty">Guides will appear here as they are published.</p>}
+  </div>
+</Page>

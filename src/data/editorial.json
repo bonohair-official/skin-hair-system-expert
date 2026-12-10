@@ -1,0 +1,58 @@
+{
+  "home": {
+    "description": "We make men's skin hair systems in Qingdao, China. Our guides help hair replacement professionals compare polyurethane (PU) bases, check hairline construction, and plan fittings and care for each client.",
+    "hero": {
+      "src": "/images/salon-fitting-1080.webp",
+      "small": {"src": "/images/salon-fitting-720.webp", "width": 720},
+      "alt": "A stylist combing a client's hair during a hair system fitting",
+      "width": 1080,
+      "height": 810
+    },
+    "topicsHeading": "From base selection to aftercare",
+    "topics": [
+      {
+        "slug": "choose-skin-base-thickness",
+        "label": "Choose a base thickness",
+        "description": "Compare how PU thickness affects the front edge and how the base handles during removal.",
+        "image": {"src": "/images/bh4-thin-pu-base.jpg", "alt": "Fingers holding the translucent edge of a Bono Hair BH4 polyurethane base", "width": 800, "height": 800}
+      },
+      {
+        "slug": "skin-ventilation-methods",
+        "label": "Compare ventilation methods",
+        "description": "See how V-loop, injection, and knotting affect the way the hair sits at the front and along the part.",
+        "image": {"src": "/images/hairline-check.webp", "alt": "A stylist brushing hair back to inspect the front hairline and temple", "width": 1080, "height": 810}
+      },
+      {
+        "slug": "skin-attachment-and-care",
+        "label": "Plan attachment and care",
+        "description": "Check tape and adhesive compatibility and protect the base during cleanup.",
+        "image": {"src": "/images/pu-base-adhesive-cleanup.webp", "alt": "Gloved hands wiping adhesive from a skin hair system base over a sink", "width": 886, "height": 498}
+      }
+    ],
+    "feature": {
+      "label": "Hairline construction",
+      "title": "Check the first row of hair",
+      "description": "Brush the hair back on a sample to see how the first row meets the edge of the base. V-loop ventilation gives the front a knotless finish. Check the edge under salon lighting in the style your client plans to wear.",
+      "slug": "skin-ventilation-methods",
+      "ctaLabel": "Read the ventilation guide",
+      "image": {"src": "/images/hairline-check.webp", "alt": "A stylist brushing hair back to inspect the front hairline and temple", "width": 1080, "height": 810}
+    },
+    "catalog": {
+      "title": "Compare wholesale skin systems",
+      "description": "Use your sample notes to compare model specifications in the Bono Hair catalog. For a custom order, start with your client's head template or a reference system and note the changes you need.",
+      "link": {
+        "label": "Browse wholesale skin hair systems",
+        "url": "https://www.bonohair.com/mens-hair/skin-hair-systems/"
+      }
+    }
+  },
+  "about": {
+    "title": "About Bono Hair",
+    "description": "Bono Hair is a manufacturer in Qingdao, China, specializing in men's skin hair systems for salons, hair replacement studios, and distributors.",
+    "paragraphs": [
+      "At the factory, we develop thin polyurethane (PU) bases with close attention to thickness, flexibility, and transparency. We secure the hair with V-loop ventilation, injection, or knots, depending on the design. During inspection, we check base elasticity, hair attachment, density, and color.",
+      "We write these guides to help salon teams see how those production choices affect a fitting. We explain what to check at the front edge and part, how to compare samples for different clients, and how to protect the base during attachment, removal, and cleanup.",
+      "We produce stock systems and make custom pieces from a head template or reference system. Recording the base shape and size, hair density, and hair direction gives your salon and our production team a shared specification for the next order."
+    ]
+  }
+}
