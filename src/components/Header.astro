@@ -14,18 +14,25 @@ const current = (target: string) => target === '/' ? path === '/' : path.startsW
     <a class="wordmark" href={sitePath('/')} aria-label={brand.name + ' home'}>
       <img src={sitePath('/images/bonohair-official-logo.jpg')} width="704" height="170" alt="" />
     </a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      {navigation.map((item) => (
-        <a href={sitePath(item.path)} aria-current={current(item.path) ? 'page' : undefined}>{item.label}</a>
-      ))}
-    </nav>
-    <details class="mobile-nav">
-      <summary>Menu <span aria-hidden="true"></span></summary>
-      <nav aria-label="Main navigation">
+    <div class="masthead-actions">
+      <nav class="desktop-nav" aria-label="Main navigation">
         {navigation.map((item) => (
           <a href={sitePath(item.path)} aria-current={current(item.path) ? 'page' : undefined}>{item.label}</a>
         ))}
       </nav>
-    </details>
+      <a class="button button-dark website-button" href="https://www.bonohair.com/">
+        <span class="website-button-full">Official Website</span>
+        <span class="website-button-short">Official Site</span>
+        <span class="link-arrow" aria-hidden="true"></span>
+      </a>
+      <details class="mobile-nav">
+        <summary>Menu <span aria-hidden="true"></span></summary>
+        <nav aria-label="Main navigation">
+          {navigation.map((item) => (
+            <a href={sitePath(item.path)} aria-current={current(item.path) ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+      </details>
+    </div>
   </div>
 </header>

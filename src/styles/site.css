@@ -28,6 +28,7 @@ img { display: block; max-width: 100%; }
 .skip-link:focus { transform: none; }
 .masthead { background: #fff; border-bottom: 1px solid var(--rule); position: relative; z-index: 2; }
 .masthead-inner { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.masthead-actions { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
 .wordmark { flex-shrink: 0; }
 .wordmark img { width: auto; height: 40px; }
 .desktop-nav, .footer nav { display: flex; align-items: center; gap: clamp(25px, 4vw, 60px); }
@@ -37,6 +38,8 @@ img { display: block; max-width: 100%; }
 .button { display: inline-flex; gap: 25px; align-items: center; justify-content: space-between; min-height: 51px; padding: 12px 20px; text-decoration: none; font-size: .86rem; font-weight: 650; line-height: 1.4; }
 .button-dark { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
 .button-dark:hover { background: #49372a; }
+.website-button { min-height: 44px; padding: 8px 14px; gap: 10px; white-space: nowrap; }
+.website-button-short { display: none; }
 .link-arrow { position: relative; display: inline-block; vertical-align: .05em; flex: 0 0 auto; width: .78em; height: .78em; margin: 0 .09em; }
 .link-arrow::before { content: ""; position: absolute; width: .85em; height: 1px; background: currentColor; transform: rotate(-45deg); top: 49%; left: -.05em; }
 .link-arrow::after { content: ""; position: absolute; inset: 0 0 auto auto; width: .48em; height: .48em; border-top: 1px solid; border-right: 1px solid; }
@@ -123,8 +126,12 @@ img { display: block; max-width: 100%; }
 .error-links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
 
 @media (max-width: 760px) {
-  .masthead-inner { min-height: 64px; }
+  .masthead-inner { min-height: 64px; gap: 8px; }
+  .masthead-actions { gap: 10px; }
   .wordmark img { height: 26px; }
+  .website-button { padding-inline: 9px; font-size: .75rem; }
+  .website-button-full, .website-button .link-arrow { display: none; }
+  .website-button-short { display: inline; }
   .desktop-nav { display: none; }
   .mobile-nav { display: block; }
   .mobile-nav summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: .87rem; font-weight: 650; list-style: none; }
