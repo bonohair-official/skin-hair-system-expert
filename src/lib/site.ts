@@ -10,6 +10,7 @@ export const brand = {
   language: 'en-US',
   description: 'Skin hair system guides for salons, stylists, and hair replacement professionals.',
   primaryAction: 'Explore the Guides',
+  officialWebsite: { label: 'Official Website', url: 'https://www.bonohair.com/' },
 };
 
 export const indexable = __SITE_INDEXABLE__;

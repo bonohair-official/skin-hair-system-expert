@@ -53,11 +53,14 @@ const jsonLd = article && JSON.stringify({ '@context': 'https://schema.org', '@t
         <a class="wordmark" href={sitePath('/')} aria-label={brand.name + ' home'}>
           <img src={sitePath('/images/bonohair-official-logo.jpg')} width="704" height="170" alt="" />
         </a>
-        <nav aria-label="Footer navigation">
-          <a href={sitePath('/')}>Home</a>
-          <a href={sitePath('/guides/')}>Guides</a>
-          {editorial.about && <a href={sitePath('/about/')}>About</a>}
-        </nav>
+        <div class="footer-actions">
+          <nav aria-label="Footer navigation">
+            <a href={sitePath('/')}>Home</a>
+            <a href={sitePath('/guides/')}>Guides</a>
+            {editorial.about && <a href={sitePath('/about/')}>About</a>}
+          </nav>
+          <a class="button button-outline website-button" href={brand.officialWebsite.url}>{brand.officialWebsite.label}<span class="link-arrow" aria-hidden="true"></span></a>
+        </div>
       </div>
     </footer>
   </body>

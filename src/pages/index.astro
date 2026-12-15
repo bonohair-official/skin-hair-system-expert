@@ -14,7 +14,10 @@ const feature = home?.feature && guides.has(home.feature.slug) ? home.feature : 
     <div class="hero-copy">
       <h1>{brand.tagline}</h1>
       {home?.description && <p>{home.description}</p>}
-      <a class="button button-dark" href={sitePath('/guides/')}>{brand.primaryAction}<span class="link-arrow" aria-hidden="true"></span></a>
+      <div class="hero-actions">
+        <a class="button button-dark" href={sitePath('/guides/')}>{brand.primaryAction}<span class="link-arrow" aria-hidden="true"></span></a>
+        <a class="button button-outline" href={brand.officialWebsite.url}>{brand.officialWebsite.label}<span class="link-arrow" aria-hidden="true"></span></a>
+      </div>
     </div>
     <div class="hero-image">
       <Picture image={home?.hero} priority sizes="(max-width: 760px) 100vw, 53vw" />

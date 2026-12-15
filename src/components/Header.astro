@@ -20,8 +20,8 @@ const current = (target: string) => target === '/' ? path === '/' : path.startsW
           <a href={sitePath(item.path)} aria-current={current(item.path) ? 'page' : undefined}>{item.label}</a>
         ))}
       </nav>
-      <a class="button button-dark website-button" href="https://www.bonohair.com/">
-        <span class="website-button-full">Official Website</span>
+      <a class="button button-dark website-button" href={brand.officialWebsite.url}>
+        <span class="website-button-full">{brand.officialWebsite.label}</span>
         <span class="website-button-short">Official Site</span>
         <span class="link-arrow" aria-hidden="true"></span>
       </a>
